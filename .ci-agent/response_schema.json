@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "Category": {
+      "enum": [
+        "bug",
+        "security",
+        "performance",
+        "design",
+        "test-gap",
+        "style"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "Finding": {
+      "properties": {
+        "title": {
+          "description": "One-line summary of the problem.",
+          "title": "Title",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "category": {
+          "$ref": "#/$defs/Category"
+        },
+        "file": {
+          "description": "Repo-relative path the finding is about.",
+          "title": "File",
+          "type": "string"
+        },
+        "lines": {
+          "default": "",
+          "description": "Line or range within the file, e.g. '42' or '42-50'.",
+          "title": "Lines",
+          "type": "string"
+        },
+        "evidence": {
+          "description": "The concrete code/log evidence supporting the finding.",
+          "title": "Evidence",
+          "type": "string"
+        },
+        "explanation": {
+          "description": "Why this is a problem, in terms of this codebase.",
+          "title": "Explanation",
+          "type": "string"
+        },
+        "recommendation": {
+          "description": "A specific, actionable fix tied to this code.",
+          "title": "Recommendation",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "title",
+        "severity",
+        "category",
+        "file",
+        "evidence",
+        "explanation",
+        "recommendation",
+        "confidence"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "InspectedFile": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why the agent needed to read beyond the diff.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "InspectedFile",
+      "type": "object"
+    },
+    "Recommendation": {
+      "enum": [
+        "approve",
+        "approve_with_nits",
+        "request_changes"
+      ],
+      "title": "Recommendation",
+      "type": "string"
+    },
+    "RiskLevel": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "blocker",
+        "high",
+        "medium",
+        "low",
+        "nit"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "summary": {
+      "description": "What this MR does, in 1-3 sentences.",
+      "title": "Summary",
+      "type": "string"
+    },
+    "overall_risk": {
+      "$ref": "#/$defs/RiskLevel"
+    },
+    "recommendation": {
+      "$ref": "#/$defs/Recommendation"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "additional_files_inspected": {
+      "items": {
+        "$ref": "#/$defs/InspectedFile"
+      },
+      "title": "Additional Files Inspected",
+      "type": "array"
+    }
+  },
+  "required": [
+    "summary",
+    "overall_risk",
+    "recommendation"
+  ],
+  "title": "Review",
+  "type": "object"
+}

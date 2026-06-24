@@ -1,0 +1,25 @@
+{
+  "mr_iid": 26132,
+  "title": "[ty] Recognize exhaustive matches over finite tuples",
+  "description": "## Summary\n\nPrior to this change, we could recognize exhaustive match statements when a fixed tuple's finite combinations were written as an explicit union, but not when those alternatives were hidden inside the tuple element types:\n\n```python\ndef f(b_1: bool, b_2: bool) -> int:\n    match (b_1, b_2):\n        case (True, True):\n            return 0\n        case (False, _):\n            return 1\n        case (_, False):\n            return 2\n```\n\nWe now share the existing bounded type-expansion logic used during overload resolution and use the expanded union when computing match reachability. For `tuple[bool, bool]`, this lets each preceding case subtract the combinations it covers until no alternatives remain.\n\nThe expanded type is used only for reachability, so subject and capture inference remain unchanged. Tuple products remain capped at 64 alternatives; larger products keep the existing conservative behavior. This also resolves the existing `tuple[int | str]` sequence-pattern exhaustiveness TODO.\n\nCloses https://github.com/astral-sh/ty/issues/3807.",
+  "author": "charliermarsh",
+  "source_branch": "charlie/fix-bool-tuple-match-exhaustiveness",
+  "target_branch": "main",
+  "web_url": "https://github.com/astral-sh/ruff/pull/26132",
+  "diff_refs": {
+    "base_sha": "f7fd8fc4bc416f",
+    "head_sha": "0fb0ba1da6a0f0"
+  },
+  "changed_files": [
+    {"path": "crates/ty_python_semantic/resources/mdtest/exhaustiveness_checking.md", "status": "modified"},
+    {"path": "crates/ty_python_semantic/resources/mdtest/narrow/match.md", "status": "modified"},
+    {"path": "crates/ty_python_semantic/src/reachability.rs", "status": "modified"},
+    {"path": "crates/ty_python_semantic/src/types.rs", "status": "modified"},
+    {"path": "crates/ty_python_semantic/src/types/call/arguments.rs", "status": "modified"},
+    {"path": "crates/ty_python_semantic/src/types/type_expansion.rs", "status": "added"},
+    {"path": "scripts/conformance.py", "status": "modified"}
+  ],
+  "additions": 261,
+  "deletions": 200,
+  "changed_files_count": 7
+}

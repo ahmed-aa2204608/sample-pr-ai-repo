@@ -1,0 +1,7 @@
+M	crates/ty_python_semantic/resources/mdtest/exhaustiveness_checking.md
+M	crates/ty_python_semantic/resources/mdtest/narrow/match.md
+M	crates/ty_python_semantic/src/reachability.rs
+M	crates/ty_python_semantic/src/types.rs
+M	crates/ty_python_semantic/src/types/call/arguments.rs
+A	crates/ty_python_semantic/src/types/type_expansion.rs
+M	scripts/conformance.py
